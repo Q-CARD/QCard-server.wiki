@@ -133,7 +133,7 @@ response body(중첩 Json)
 
 |name|type|example|
 |------|---|---|
-|id|Long|12|
+|answer_id|Long|12|
 |account|Long|21(gpt 대답의 경우 null)|
 |best|Integer|361|
 |content|String|DI는 Dependency Injection의 줄임말로...|
@@ -151,7 +151,7 @@ response body
 
 |name|type|example|
 |------|---|---|
-|id|Long|21|
+|answer_id|Long|21|
 |best|Integer|361|
 |content|String|DI는 Dependency Injection의 줄임말로...|
 |createdAt|String|2023-01-12 09:01:23|
@@ -168,7 +168,7 @@ response body(중첩 Json)
 
 |name|type|example|
 |------|---|---|
-|id|Long|21|
+|answer_id|Long|21|
 |question|Long|12|
 |best|Integer|361|
 |content|String|DI는 Dependency Injection의 줄임말로...|
