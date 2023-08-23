@@ -65,52 +65,135 @@ response body
 
 <br><br>
 
-## 🤔Question API
-**`GET` &nbsp; /question/{category}**
+# 🤔Question API
+### `GET` &nbsp; /question/{category}
 ```
 category에 해당하는 질문리스트 반환
 ```
+response body(중첩 Json)
 
-**`GET` &nbsp; /question/{question_id}**
-```
-특정 질문 상세정보 반환
-```
-
-**`GET` &nbsp; /question/today**
-```
-오늘의 질문 한개를 랜덤으로 반환
-```
+|name|type|example|
+|------|---|---|
+|id|Long|21|
+|title|String|Spring DI에 대해 알려주세요|
 
 <br>
 
-## 💡Answer API
-**`POST` &nbsp; /question/{question_id}/answer**
+### `GET` &nbsp; /question/{question_id}
+```
+특정 질문 상세정보 반환
+```
+response body
+
+|name|type|example|
+|------|---|---|
+|title|String|Spring DI에 대해 알려주세요|
+
+<br>
+
+### `GET` &nbsp; /question/today
+```
+오늘의 질문 한개를 랜덤으로 반환
+```
+response body
+
+|name|type|example|
+|------|---|---|
+|id|Long|21|
+|title|String|Spring DI에 대해 알려주세요|
+
+<br><br>
+
+# 💡Answer API
+### `POST` &nbsp; /question/{question_id}/answer
 ```
 특정 질문에 대해 현재 유저가 작성한 답변 전송
 ```
+request body
 
-**`GET` &nbsp; /question/{question_id}/answer**
+|name|type|example|
+|------|---|---|
+|content|String|DI는 Dependency Injection의 줄임말로...|
+
+response body
+
+|name|type|example|
+|------|---|---|
+|message|String|성공적으로 답변을 등록했습니다|
+
+<br>
+
+### `GET` &nbsp; /question/{question_id}/answer
 ```
 특정 질문에 대한 모든 유저의 답변리스트 반환
 ```
+response body(중첩 Json)
 
-**`GET` &nbsp; /question/{question_id}/answer/me**
+|name|type|example|
+|------|---|---|
+|id|Long|12|
+|account|Long|21(gpt 대답의 경우 null)|
+|best|Integer|361|
+|content|String|DI는 Dependency Injection의 줄임말로...|
+|createdAt|String|2023-01-12 09:01:23|
+|modifiedAt|String|2023-01-23 22:01:23|
+|type|String|ACCOUNT(or GPT)|
+
+<br>
+
+### `GET` &nbsp; /question/{question_id}/answer/me
 ```
 특정 질문에 대해 현재 유저가 작성했던 답변 반환
 ```
+response body
 
-**`GET` &nbsp; /answer/me**
+|name|type|example|
+|------|---|---|
+|id|Long|21|
+|best|Integer|361|
+|content|String|DI는 Dependency Injection의 줄임말로...|
+|createdAt|String|2023-01-12 09:01:23|
+|modifiedAt|String|2023-01-23 22:01:23|
+|type|String|ACCOUNT|
+
+<br>
+
+### `GET` &nbsp; /answer/me
 ```
 내가 쓴 답변 리스트 반환
 ```
+response body(중첩 Json)
 
-**`PATCH` &nbsp; /answer/{answer_id}**
+|name|type|example|
+|------|---|---|
+|id|Long|21|
+|question|Long|12|
+|best|Integer|361|
+|content|String|DI는 Dependency Injection의 줄임말로...|
+|createdAt|String|2023-01-12 09:01:23|
+|modifiedAt|String|2023-01-23 22:01:23|
+|type|String|ACCOUNT|
+
+<br>
+
+### `PATCH` &nbsp; /answer/{answer_id}
 ```
 특정 답변에 대한 수정 전송
 (이미 질문상세페이지나 내가 쓴 답변페이지에서 answer_id를 제공받았을것이라 가정함)
 ```
+request body
 
-<br>
+|name|type|example|
+|------|---|---|
+|content|String|잘 모르겠습니다! :)|
+
+response body
+
+|name|type|example|
+|------|---|---|
+|message|String|성공적으로 수정하였습니다|
+
+<br><br>
 
 ## 📷Interview API
 **`GET` &nbsp; /interview/new**
