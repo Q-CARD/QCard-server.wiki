@@ -234,7 +234,7 @@ response body(중첩 Json)
 {interview_question_id}_숫자.mp3 형식으로 획일화
 숫자 -> 0은 기존질문 답변, 1-3은 꼬리질문
 ```
-request body(혹은 aws s3 presigned url로 서버없이 보내도록 할수도있음)
+request body
 
 |name|type|example|
 |------|---|---|
