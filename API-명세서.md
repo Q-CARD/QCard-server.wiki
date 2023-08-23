@@ -1,20 +1,20 @@
-# 🧑‍💻Account API
-### `POST`  /account/signIn
+## 🧑‍💻Account API
+**`POST` &nbsp; /account/signIn**
 ```
 유저 로그인 api
 ```
 
-### `POST` /account/signUp
+**`POST` &nbsp; /account/signUp**
 ```
 유저 회원가입 api
 ```
 
-### `GET` /account/profile
+**`GET` &nbsp; /account/profile**
 ```
 현재 로그인한 유저의 프로필 정보 반환 (이메일도 표시)
 ```
 
-### `GET` /account/{account_id}
+**`GET` &nbsp; /account/{account_id}**
 ```
 특정 유저 프로필 정보 반환
 (이메일이 보이지 않는 타유저 열람용)
@@ -22,46 +22,46 @@
 
 <br>
 
-# 🤔Question API
-### `GET` /question/{category}
+## 🤔Question API
+**`GET` &nbsp; /question/{category}**
 ```
 category에 해당하는 질문리스트 반환
 ```
 
-### `GET` /question/{question_id}
+**`GET` &nbsp; /question/{question_id}**
 ```
 특정 질문 상세정보 반환
 ```
 
-### `GET` /question/today
+**`GET` &nbsp; /question/today**
 ```
 오늘의 질문 한개를 랜덤으로 반환
 ```
 
 <br>
 
-# 💡Answer API
-### `POST` /question/{question_id}/answer
+## 💡Answer API
+**`POST` &nbsp; /question/{question_id}/answer**
 ```
 특정 질문에 대해 현재 유저가 작성한 답변 전송
 ```
 
-### `GET` /question/{question_id}/answer
+**`GET` &nbsp; /question/{question_id}/answer**
 ```
 특정 질문에 대한 모든 유저의 답변리스트 반환
 ```
 
-### `GET` /question/{question_id}/answer/me
+**`GET` &nbsp; /question/{question_id}/answer/me**
 ```
 특정 질문에 대해 현재 유저가 작성했던 답변 반환
 ```
 
-### `GET` /answer/me
+**`GET` &nbsp; /answer/me**
 ```
 내가 쓴 답변 리스트 반환
 ```
 
-### `PATCH` /answer/{answer_id}
+**`PATCH` &nbsp; /answer/{answer_id}**
 ```
 특정 답변에 대한 수정 전송
 (이미 질문상세페이지나 내가 쓴 답변페이지에서 answer_id를 제공받았을것이라 가정함)
@@ -69,24 +69,24 @@ category에 해당하는 질문리스트 반환
 
 <br>
 
-# 📷Interview API
-### `GET` /interview/new
+## 📷Interview API
+**`GET` &nbsp; /interview/new**
 ```
 현재 유저를 위한 새로운 모의면접 반환
 ```
 
-### `GET` /interview/{interview_id}
+**`GET` &nbsp; /interview/{interview_id}**
 ```
 특정 모의면접 상세정보 반환
 ```
 
-### `POST` /interview/{interview_id}/{question_id}/answer
+**`POST` &nbsp; /interview/{interview_id}/{question_id}/answer**
 ```
 특정 모의면접에서 한가지 질문에 대한 답변mp3 파일 전송
 -> mp3 파일 1개씩 보내는것이 불편하다면 api 수정 가능
 ```
 
-### `GET` /interview/me
+**`GET` &nbsp; /interview/me**
 ```
 나의 모의면접 리스트 반환
 (혹시 필요할까싶어 api작성함)
