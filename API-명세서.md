@@ -197,25 +197,73 @@ response body
 
 <br><br>
 
-## 📷Interview API
-**`GET` &nbsp; /interview/new**
+# 📷Interview API
+###`POST` &nbsp; /interview/new
 ```
-현재 유저를 위한 새로운 모의면접 반환
+면접보길 원하는 카테고리 리스트 전송받은 후
+인터뷰 id 반환
 ```
+request body
 
-**`GET` &nbsp; /interview/{interview_id}**
+|name|type|example|
+|------|---|---|
+|category|String|네트워크,운영체제,Spring|
+
+response body
+
+|name|type|example|
+|------|---|---|
+|interview_id|Long|8|
+
+<br>
+
+### `GET` &nbsp; /interview/{interview_id}
 ```
 특정 모의면접 상세정보 반환
 ```
+response body(중첩 Json)
 
-**`POST` &nbsp; /interview/{interview_id}/{question_id}/answer**
+|name|type|example|
+|------|---|---|
+|interview_question_id|Long|8|
+|title|String|프로세스의 구조에 대해 말씀해주세요|
+
+### `POST` &nbsp; /interview/{interview_question_id}/answer
 ```
 특정 모의면접에서 한가지 질문에 대한 답변mp3 파일 전송
--> mp3 파일 1개씩 보내는것이 불편하다면 api 수정 가능
+{interview_question_id}_숫자.mp3 형식으로 획일화
+숫자 -> 0은 기존질문 답변, 1-3은 꼬리질문
 ```
+request body(혹은 aws s3 presigned url로 서버없이 보내도록 할수도있음)
 
-**`GET` &nbsp; /interview/me**
+|name|type|example|
+|------|---|---|
+|answer|multipartFile|{interview_question_id}_0.mp3|
+
+response body
+
+|name|type|example|
+|------|---|---|
+|message|String|전송완료됐습니다.|
+
+<br>
+
+### `GET` &nbsp; /interview/{interview_id}/result
 ```
-나의 모의면접 리스트 반환
-(혹시 필요할까싶어 api작성함)
+나의 모의면접 결과 반환
 ```
+response body(중첩 Json)
+
+|name|type|example|
+|------|---|---|
+|question_id|Long|12|
+|answer|String|프로세스의 구조는 data, stack, code로 구성됐습니다.|
+|gpt_answer|String|프로세스의 구조는 data, heap, stack, code 총 4가지로 구성됐습니다.|
+|additional_question_1|String|stack의 역할이 무엇인가요?|
+|additional_answer_1|String|stack은 임시 데이터를 관리합니다.|
+|additional_question_2|null|null|
+|additional_answer_2|null|null|
+|additional_question_3|null|null|
+|additional_answer_3|null|null|
+
+<br>
