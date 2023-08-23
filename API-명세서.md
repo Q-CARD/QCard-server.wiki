@@ -1,8 +1,23 @@
-## 🧑‍💻Account API
-**`POST` &nbsp; /account/signIn**
+# 🧑‍💻Account API
+### `POST` &nbsp; /account/signIn
 ```
 유저 로그인 api
 ```
+request body
+
+|name|type|example|
+|------|---|---|
+|email|String|example@gmail.com|
+|password|String|ex!password|
+
+response body
+
+|name|type|example|
+|------|---|---|
+|accessToken|String|Bearer sodkSekdn!dlcxdn|
+|refreshToken|String|sl@#skdnSDCKckdnS|
+
+<br><br>
 
 **`POST` &nbsp; /account/signUp**
 ```
