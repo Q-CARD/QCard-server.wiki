@@ -88,6 +88,7 @@ response body
 |name|type|example|
 |------|---|---|
 |title|String|Spring DI에 대해 알려주세요|
+|category|String|Spring|
 
 <br>
 
@@ -101,6 +102,7 @@ response body
 |------|---|---|
 |id|Long|21|
 |title|String|Spring DI에 대해 알려주세요|
+|category|String|Spring|
 
 <br><br>
 
