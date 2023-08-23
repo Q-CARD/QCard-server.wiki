@@ -1,8 +1,6 @@
 # 🧑‍💻Account API
 ### `POST` &nbsp; /account/signIn
-```
-유저 로그인 api
-```
+> 유저 로그인 api
 request body
 
 |name|type|example|
@@ -20,9 +18,7 @@ response body
 <br>
 
 ### `POST` &nbsp; /account/signUp
-```
-유저 회원가입 api
-```
+> 유저 회원가입 api
 request body
 
 |name|type|example|
@@ -40,9 +36,7 @@ response body
 <br>
 
 ### `GET` &nbsp; /account/profile
-```
-현재 로그인한 유저의 프로필 정보 반환 (이메일도 표시)
-```
+> 현재 로그인한 유저의 프로필 정보 반환 (이메일도 표시)
 response body
 
 |name|type|example|
@@ -53,10 +47,8 @@ response body
 <br>
 
 ### `GET` &nbsp; /account/{account_id}
-```
-특정 유저 프로필 정보 반환
-(이메일이 보이지 않는 타유저 열람용)
-```
+> 특정 유저 프로필 정보 반환
+> (이메일이 보이지 않는 타유저 열람용)
 response body
 
 |name|type|example|
