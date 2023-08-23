@@ -17,25 +17,53 @@ response body
 |accessToken|String|Bearer sodkSekdn!dlcxdn|
 |refreshToken|String|sl@#skdnSDCKckdnS|
 
-<br><br>
+<br>
 
-**`POST` &nbsp; /account/signUp**
+### `POST` &nbsp; /account/signUp
 ```
 유저 회원가입 api
 ```
+request body
 
-**`GET` &nbsp; /account/profile**
+|name|type|example|
+|------|---|---|
+|nickname|String|happyCat|
+|email|String|example@gmail.com|
+|password|String|ex!password|
+
+response body
+
+|name|type|example|
+|------|---|---|
+|message|String|정상적으로 회원가입됐습니다!|
+
+<br>
+
+### `GET` &nbsp; /account/profile
 ```
 현재 로그인한 유저의 프로필 정보 반환 (이메일도 표시)
 ```
+response body
 
-**`GET` &nbsp; /account/{account_id}**
+|name|type|example|
+|------|---|---|
+|nickname|String|happyCat|
+|email|String|example@gmail.com|
+
+<br>
+
+### `GET` &nbsp; /account/{account_id}
 ```
 특정 유저 프로필 정보 반환
 (이메일이 보이지 않는 타유저 열람용)
 ```
+response body
 
-<br>
+|name|type|example|
+|------|---|---|
+|nickname|String|happyCat|
+
+<br><br>
 
 ## 🤔Question API
 **`GET` &nbsp; /question/{category}**
