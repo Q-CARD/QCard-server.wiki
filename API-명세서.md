@@ -1,5 +1,5 @@
 # 🧑‍💻Account API
-### `POST` &nbsp; /account/signIn
+### `POST` &nbsp; /accounts/signIn
 ```
 유저 로그인 api
 ```
@@ -19,7 +19,7 @@ response body
 
 <br>
 
-### `POST` &nbsp; /account/signUp
+### `POST` &nbsp; /accounts/signUp
 ```
 유저 회원가입 api
 ```
@@ -39,7 +39,7 @@ response body
 
 <br>
 
-### `GET` &nbsp; /account/profile
+### `GET` &nbsp; /accounts/profile
 ```
 현재 로그인한 유저의 프로필 정보 반환 (이메일도 표시)
 ```
@@ -52,7 +52,7 @@ response body
 
 <br>
 
-### `GET` &nbsp; /account/{account_id}
+### `GET` &nbsp; /accounts/{account_id}
 ```
 특정 유저 프로필 정보 반환
 (이메일이 보이지 않는 타유저 열람용)
@@ -66,7 +66,7 @@ response body
 <br><br>
 
 # 🤔Question API
-### `GET` &nbsp; /question/{category}
+### `GET` &nbsp; /questions/{category}
 ```
 category에 해당하는 질문리스트 반환
 ```
@@ -79,7 +79,7 @@ response body(중첩 Json)
 
 <br>
 
-### `GET` &nbsp; /question/{question_id}
+### `GET` &nbsp; /questions/{question_id}
 ```
 특정 질문 상세정보 반환
 ```
@@ -92,7 +92,7 @@ response body
 
 <br>
 
-### `GET` &nbsp; /question/today
+### `GET` &nbsp; /questions/today
 ```
 오늘의 질문 한개를 랜덤으로 반환
 ```
@@ -107,7 +107,7 @@ response body
 <br><br>
 
 # 💡Answer API
-### `POST` &nbsp; /question/{question_id}/answer
+### `POST` &nbsp; /questions/{question_id}/answer
 ```
 특정 질문에 대해 현재 유저가 작성한 답변 전송
 ```
@@ -125,7 +125,7 @@ response body
 
 <br>
 
-### `GET` &nbsp; /question/{question_id}/answer
+### `GET` &nbsp; /questions/{question_id}/answer
 ```
 특정 질문에 대한 모든 유저의 답변리스트 반환
 ```
@@ -143,7 +143,7 @@ response body(중첩 Json)
 
 <br>
 
-### `GET` &nbsp; /question/{question_id}/answer/me
+### `GET` &nbsp; /questions/{question_id}/answer/me
 ```
 특정 질문에 대해 현재 유저가 작성했던 답변 반환
 ```
@@ -160,7 +160,7 @@ response body
 
 <br>
 
-### `GET` &nbsp; /answer/me
+### `GET` &nbsp; /accounts/myAnswer
 ```
 내가 쓴 답변 리스트 반환
 ```
@@ -178,7 +178,7 @@ response body(중첩 Json)
 
 <br>
 
-### `PATCH` &nbsp; /answer/{answer_id}
+### `PATCH` &nbsp; /answers/{answer_id}
 ```
 특정 답변에 대한 수정 전송
 (이미 질문상세페이지나 내가 쓴 답변페이지에서 answer_id를 제공받았을것이라 가정함)
@@ -198,7 +198,7 @@ response body
 <br><br>
 
 # 📷Interview API
-### `POST` &nbsp; /interview/new
+### `POST` &nbsp; /interviews/new
 ```
 면접보길 원하는 카테고리 리스트 전송받은 후
 인터뷰 id 반환
@@ -217,7 +217,7 @@ response body
 
 <br>
 
-### `GET` &nbsp; /interview/{interview_id}
+### `GET` &nbsp; /interviews/{interview_id}
 ```
 특정 모의면접 상세정보 반환
 ```
@@ -228,7 +228,7 @@ response body(중첩 Json)
 |interview_question_id|Long|8|
 |title|String|프로세스의 구조에 대해 말씀해주세요|
 
-### `POST` &nbsp; /interview/{interview_question_id}/answer
+### `POST` &nbsp; /interviews/{interview_question_id}/answer
 ```
 특정 모의면접에서 한가지 질문에 대한 답변mp3 파일 전송
 {interview_question_id}_숫자.mp3 형식으로 획일화
@@ -248,7 +248,7 @@ response body
 
 <br>
 
-### `GET` &nbsp; /interview/{interview_id}/result
+### `GET` &nbsp; /interviews/{interview_id}/result
 ```
 나의 모의면접 결과 반환
 ```
