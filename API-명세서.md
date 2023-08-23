@@ -198,7 +198,7 @@ response body
 <br><br>
 
 # 📷Interview API
-###`POST` &nbsp; /interview/new
+### `POST` &nbsp; /interview/new
 ```
 면접보길 원하는 카테고리 리스트 전송받은 후
 인터뷰 id 반환
