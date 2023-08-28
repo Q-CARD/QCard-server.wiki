@@ -107,7 +107,7 @@ response body
 <br><br>
 
 # 💡Answer API
-### `POST` &nbsp; /questions/{question_id}/answer
+### `POST` &nbsp; /answers/
 ```
 특정 질문에 대해 현재 유저가 작성한 답변 전송
 ```
