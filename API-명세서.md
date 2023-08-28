@@ -1,7 +1,8 @@
 # 🧑‍💻Account API
-### `POST` &nbsp; /accounts/signIn
+### `POST` &nbsp; /accounts/signin
 ```
 유저 로그인 api
+반환받은 accessToken은 로그인 이후 모든 api 요청 시 header에 Authorization으로 달아줘야함
 ```
 request body
 
@@ -19,7 +20,7 @@ response body
 
 <br>
 
-### `POST` &nbsp; /accounts/signUp
+### `POST` &nbsp; /accounts/signup
 ```
 유저 회원가입 api
 ```
@@ -27,7 +28,7 @@ request body
 
 |name|type|example|
 |------|---|---|
-|nickname|String|happyCat|
+|name|String|happyCat|
 |email|String|example@gmail.com|
 |password|String|ex!password|
 
@@ -35,7 +36,8 @@ response body
 
 |name|type|example|
 |------|---|---|
-|message|String|정상적으로 회원가입됐습니다!|
+|name|String|happyCat|
+|message|String|성공적으로 회원가입 되셨습니다.|
 
 <br>
 
@@ -50,23 +52,10 @@ response body
 |nickname|String|happyCat|
 |email|String|example@gmail.com|
 
-<br>
-
-### `GET` &nbsp; /accounts/{account_id}
-```
-특정 유저 프로필 정보 반환
-(이메일이 보이지 않는 타유저 열람용)
-```
-response body
-
-|name|type|example|
-|------|---|---|
-|nickname|String|happyCat|
-
 <br><br>
 
 # 🤔Question API
-### `GET` &nbsp; /questions/{category}
+### `GET` &nbsp; /questions/categories/{category}
 ```
 category에 해당하는 질문리스트 반환
 ```
@@ -74,21 +63,53 @@ response body(중첩 Json)
 
 |name|type|example|
 |------|---|---|
-|id|Long|21|
+|questionId|Long|21|
 |title|String|Spring DI에 대해 알려주세요|
+|category|String|네트워크|
 
 <br>
 
-### `GET` &nbsp; /questions/{question_id}
+### `GET` &nbsp; /questions/{questionId}
 ```
 특정 질문 상세정보 반환
 ```
 response body
-
-|name|type|example|
-|------|---|---|
-|title|String|Spring DI에 대해 알려주세요|
-|category|String|Spring|
+```
+{
+    "questionId": 1,
+    "title": "네트워크 7계층이란?",
+    "answers": [
+        {
+            "answerId": 1,
+            "type": "TYPE_ANSWER",
+            "account": {
+                "name": "kim56849",
+                "email": "kims56849@ewhain.net"
+            },
+            "content": "저도 모릅니다",
+            "heartCount": 1,
+            "createdAt": null,
+            "modifiedAt": null,
+            "isHearted": false,
+            "isMine": false
+        },
+        {
+            "answerId": 2,
+            "type": "TYPE_ANSWER",
+            "account": {
+                "name": "안녕",
+                "email": "hello@gmail.com"
+            },
+            "content": "저도!",
+            "heartCount": 1,
+            "createdAt": null,
+            "modifiedAt": null,
+            "isHearted": false,
+            "isMine": false
+        }
+    ]
+}
+```
 
 <br>
 
