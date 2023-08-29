@@ -158,64 +158,55 @@ response body(example)
         }
     ]
 }
-```
+
 <br><br>
 
-
-### `GET` &nbsp; /questions/{question_id}/answer
-```
-특정 질문에 대한 모든 유저의 답변리스트 반환
-```
-response body(중첩 Json)
+# 🧑‍💻Answer API
+### ✅ `POST` &nbsp; /answers
 
 |name|type|example|
 |------|---|---|
-|answer_id|Long|12|
-|account|Long|21(gpt 대답의 경우 null)|
-|best|Integer|361|
-|content|String|DI는 Dependency Injection의 줄임말로...|
-|createdAt|String|2023-01-12 09:01:23|
-|modifiedAt|String|2023-01-23 22:01:23|
-|type|String|ACCOUNT(or GPT)|
+|content|String|Spring Di는 의존성 주입의 줄임말입니다.|
+|message|String|성공적으로 답변을 등록했습니다.|
 
-<br>
 
-### `GET` &nbsp; /questions/{question_id}/answer/me
-```
-특정 질문에 대해 현재 유저가 작성했던 답변 반환
-```
-response body
-
-|name|type|example|
-|------|---|---|
-|answer_id|Long|21|
-|best|Integer|361|
-|content|String|DI는 Dependency Injection의 줄임말로...|
-|createdAt|String|2023-01-12 09:01:23|
-|modifiedAt|String|2023-01-23 22:01:23|
-|type|String|ACCOUNT|
-
-<br>
-
-### `GET` &nbsp; /accounts/myAnswer
+### ✅ `GET` &nbsp; /answers/me
 ```
 내가 쓴 답변 리스트 반환
 ```
-response body(중첩 Json)
-
-|name|type|example|
-|------|---|---|
-|answer_id|Long|21|
-|question|Long|12|
-|best|Integer|361|
-|content|String|DI는 Dependency Injection의 줄임말로...|
-|createdAt|String|2023-01-12 09:01:23|
-|modifiedAt|String|2023-01-23 22:01:23|
-|type|String|ACCOUNT|
+response body
+```
+[
+    {
+        "answerId": 1,
+        "type": "TYPE_ANSWER",
+        "account": {
+            "name": "시연",
+            "email": "ashley_0726@naver.com"
+        },
+        "content": "모르겠습니다",
+        "heartCount": 1,
+        "createdAt": "2023-08-29T21:05:36.225424",
+        "modifiedAt": "2023-08-29T21:05:36.225424"
+    },
+    {
+        "answerId": 2,
+        "type": "TYPE_ANSWER",
+        "account": {
+            "name": "시연",
+            "email": "ashley_0726@naver.com"
+        },
+        "content": "모르겠습니다 진짜루..",
+        "heartCount": 1,
+        "createdAt": "2023-08-29T21:05:46.282517",
+        "modifiedAt": "2023-08-29T21:05:46.282517"
+    }
+]
+```
 
 <br>
 
-### `PATCH` &nbsp; /answers/{answer_id}
+### `PUT` &nbsp; /answers/{answer_id}
 ```
 특정 답변에 대한 수정 전송
 (이미 질문상세페이지나 내가 쓴 답변페이지에서 answer_id를 제공받았을것이라 가정함)
