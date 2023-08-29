@@ -1,5 +1,5 @@
 # 🧑‍💻Account API
-### `POST` &nbsp; /accounts/signin
+### ✅ `POST` &nbsp; /accounts/signin
 ```
 유저 로그인 api
 반환받은 accessToken은 로그인 이후 모든 api 요청 시 header에 Authorization으로 달아줘야함
@@ -20,7 +20,7 @@ response body
 
 <br>
 
-### `POST` &nbsp; /accounts/signup
+### ✅ `POST` &nbsp; /accounts/signup
 ```
 유저 회원가입 api
 ```
@@ -41,7 +41,7 @@ response body
 
 <br>
 
-### `GET` &nbsp; /accounts/profile
+### ✅ `GET` &nbsp; /accounts/profile
 ```
 현재 로그인한 유저의 프로필 정보 반환 (이메일도 표시)
 ```
@@ -55,7 +55,7 @@ response body
 <br><br>
 
 # 🤔Question API
-### `GET` &nbsp; /questions/categories/{category}
+### ✅ `GET` &nbsp; /questions/categories/{category}
 ```
 category에 해당하는 질문리스트 반환
 ```
@@ -69,12 +69,20 @@ response body(중첩 Json)
 
 <br>
 
-### `GET` &nbsp; /questions/{questionId}
+### ✅ `GET` &nbsp; /questions/{questionId}
 ```
 특정 질문 상세정보 반환
 ```
-response body
+
+**request header**
+```json
+{
+  Authorization:"Bearer Token";
+}
 ```
+
+**response body**
+```json
 {
     "questionId": 1,
     "title": "네트워크 7계층이란?",
@@ -113,38 +121,46 @@ response body
 
 <br>
 
-### `GET` &nbsp; /questions/today
+### ✅ `GET` &nbsp; /questions/main
 ```
-오늘의 질문 한개를 랜덤으로 반환
+메인 화면에 사용되는 Question 반환
 ```
-response body
-
-|name|type|example|
-|------|---|---|
-|id|Long|21|
-|title|String|Spring DI에 대해 알려주세요|
-|category|String|Spring|
-
+```
+response body(example)
+```json
+{
+    "category": "CATEGORY_NW",
+    "questions": [
+        {
+            "questionId": 1,
+            "title": "OSI 7계층에 대해 설명해주세요.",
+            "category": "CATEGORY_NW"
+        },
+        {
+            "questionId": 2,
+            "title": "HTTP와 HTTPS의 차이점은 무엇인가요?",
+            "category": "CATEGORY_NW"
+        },
+        {
+            "questionId": 3,
+            "title": "쿠키(Cookie)와 세션(Session)의 차이점에 대해 말해주세요.",
+            "category": "CATEGORY_NW"
+        },
+        {
+            "questionId": 4,
+            "title": "www.naver.com에 접속할 때 생기는 과정에 대해 설명해주세요. ",
+            "category": "CATEGORY_NW"
+        },
+        {
+            "questionId": 5,
+            "title": "TCP와 UDP의 차이를 설명해주세요.",
+            "category": "CATEGORY_NW"
+        }
+    ]
+}
+```
 <br><br>
 
-# 💡Answer API
-### `POST` &nbsp; /answers/
-```
-특정 질문에 대해 현재 유저가 작성한 답변 전송
-```
-request body
-
-|name|type|example|
-|------|---|---|
-|content|String|DI는 Dependency Injection의 줄임말로...|
-
-response body
-
-|name|type|example|
-|------|---|---|
-|message|String|성공적으로 답변을 등록했습니다|
-
-<br>
 
 ### `GET` &nbsp; /questions/{question_id}/answer
 ```
