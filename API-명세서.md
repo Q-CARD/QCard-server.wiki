@@ -125,8 +125,8 @@ response body(중첩 Json)
 ```
 메인 화면에 사용되는 Question 반환
 ```
-```
-response body(example)
+
+response body
 ```json
 {
     "category": "CATEGORY_NW",
@@ -174,8 +174,9 @@ response body(example)
 ```
 내가 쓴 답변 리스트 반환
 ```
+
 response body
-```
+```json
 [
     {
         "answerId": 1,
