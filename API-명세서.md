@@ -167,8 +167,8 @@ response body
 
 |name|type|example|
 |------|---|---|
-|content|String|Spring Di는 의존성 주입의 줄임말입니다.|
-|message|String|성공적으로 답변을 등록했습니다.|
+|questionId|Long|12|
+|content|String|잘 모르겠습니다.|
 
 
 ### ✅ `GET` &nbsp; /answers/me
@@ -208,10 +208,9 @@ response body
 
 <br>
 
-### `PUT` &nbsp; /answers/{answer_id}
+### ✅ `PUT` &nbsp; /answers/{answerId}
 ```
 특정 답변에 대한 수정 전송
-(이미 질문상세페이지나 내가 쓴 답변페이지에서 answer_id를 제공받았을것이라 가정함)
 ```
 request body
 
@@ -221,9 +220,20 @@ request body
 
 response body
 
-|name|type|example|
-|------|---|---|
-|message|String|성공적으로 수정하였습니다|
+```json
+{
+  "answerId": 0,
+  "type": "TYPE_ANSWER",
+  "account": {
+    "name": "string",
+    "email": "string"
+  },
+  "content": "string",
+  "heartCount": 0,
+  "createdAt": "2023-08-30T15:42:28.828Z",
+  "modifiedAt": "2023-08-30T15:42:28.828Z"
+}
+```
 
 <br><br>
 
