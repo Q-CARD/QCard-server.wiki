@@ -238,17 +238,33 @@ response body
 <br><br>
 
 # 💚Heart API
-### `POST` &nbsp; /hearts/{answerId}
+### ✅ `POST` &nbsp; /hearts/{answerId}
 ```
 좋아요 누르기
 답변이 isHearted == false인 경우 호출
 ```
 
-### `DELETE` &nbsp; /hearts/{answerId}
+response body
+
+|name|type|example|
+|------|---|---|
+|answerId|Long|2|
+
+<br>
+
+### ✅ `DELETE` &nbsp; /hearts/{answerId}
 ```
 좋아요 취소하기
 답변이 isHearted == true인 경우 호출
 ```
+
+response body
+
+|name|type|example|
+|------|---|---|
+|answerId|Long|2|
+
+<br>
 
 # 📷Interview API
 ### `POST` &nbsp; /interviews/new
