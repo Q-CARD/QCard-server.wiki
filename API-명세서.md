@@ -129,34 +129,41 @@ response body(중첩 Json)
 response body
 ```json
 {
-    "category": "CATEGORY_NW",
-    "questions": [
-        {
-            "questionId": 1,
-            "title": "OSI 7계층에 대해 설명해주세요.",
-            "category": "CATEGORY_NW"
-        },
-        {
-            "questionId": 2,
-            "title": "HTTP와 HTTPS의 차이점은 무엇인가요?",
-            "category": "CATEGORY_NW"
-        },
-        {
-            "questionId": 3,
-            "title": "쿠키(Cookie)와 세션(Session)의 차이점에 대해 말해주세요.",
-            "category": "CATEGORY_NW"
-        },
-        {
-            "questionId": 4,
-            "title": "www.naver.com에 접속할 때 생기는 과정에 대해 설명해주세요. ",
-            "category": "CATEGORY_NW"
-        },
-        {
-            "questionId": 5,
-            "title": "TCP와 UDP의 차이를 설명해주세요.",
-            "category": "CATEGORY_NW"
-        }
-    ]
+    "questionZip": {
+        "category": "CATEGORY_OS",
+        "questions": [
+            {
+                "questionId": 12,
+                "title": "프로세스와 스레드의 차이는 무엇인가요?",
+                "category": "CATEGORY_OS"
+            },
+            {
+                "questionId": 13,
+                "title": "컨텍스트 스위칭에 대해 설명해보세요.",
+                "category": "CATEGORY_OS"
+            },
+            {
+                "questionId": 14,
+                "title": "교착상태(Dead Lock)란 무엇인가요?",
+                "category": "CATEGORY_OS"
+            },
+            {
+                "questionId": 15,
+                "title": "교착상태 발생조건과 해결법에 대해서 설명해주세요.",
+                "category": "CATEGORY_OS"
+            },
+            {
+                "questionId": 16,
+                "title": "경쟁 상태(Race Condition)란 무엇인가요?",
+                "category": "CATEGORY_OS"
+            }
+        ]
+    },
+    "questionDaily": {
+        "questionId": 7,
+        "title": "DNS가 무엇인가요?",
+        "category": "CATEGORY_NW"
+    }
 }
 ```
 
