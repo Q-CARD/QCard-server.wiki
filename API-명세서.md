@@ -69,7 +69,7 @@ response body(중첩 Json)
 
 <br>
 
-### ✅ `GET` &nbsp; /questions/{questionId}
+### ✍🏻 `GET` &nbsp; /questions/{questionId}
 ```
 특정 질문 상세정보 반환
 ```
@@ -84,34 +84,34 @@ response body(중첩 Json)
 **response body**
 ```json
 {
-    "questionId": 1,
-    "title": "네트워크 7계층이란?",
+    "question": {
+        "id": 46,
+        "title": "List와 Tuple의 차이에 대해 설명해주세요.",
+        "category": "CATEGORY_PYTHON"
+    },
+    "gpt": {
+        "answerId": 119,
+        "type": "TYPE_GPT",
+        "account": null,
+        "content": "List와 Tuple은 둘 다 파이썬에서 사용되는 데이터 구조입니다. 그러나 두 가지의 주요한 차이점이 있습니다.\n\n1. 가변성 (Mutability):\n- List는 가변적(mutable)입니다. 즉, List의 요소를 추가, 삭제, 수정할 수 있습니다.\n- Tuple은 불변적(immutable)입니다. 즉, Tuple의 요소를 변경할 수 없습니다. 한 번 생성된 Tuple은 수정할 수 없습니다.\n\n2. 표기법 (Syntax):\n- List는 대괄호([])로 둘러싸여 있습니다. 예를 들어, [1, 2, 3]은 List입니다.\n- Tuple은 소괄호(())로 둘러싸여 있습니다. 예를 들어, (1, 2, 3)은 Tuple입니다.\n\n이러한 차이점으로 인해 List는 동적인 데이터를 저장하고 관리하는 데 사용되는 반면, Tuple은 불변성과 구조적인 데이터를 저장하는 데 사용됩니다. List는 요소를 추가, 삭제, 수정할 수 있기 때문에 데이터의 변경이 필요한 경우에 유용합니다. Tuple은 변경이 필요하지 않은 데이터를 저장하는 데 사용되며, 일반적으로 함수의 반환 값이나 여러 값을 그룹화하는 데 사용됩니다. 또한 Tuple은 List보다 메모리를 더 적게 사용하고, 요소에 접근하는 속도가 더 빠릅니다.",
+        "heartCount": null,
+        "createdAt": null,
+        "modifiedAt": null,
+        "isHearted": null,
+        "isMine": null
+    },
     "answers": [
-        {
-            "answerId": 1,
-            "type": "TYPE_ANSWER",
-            "account": {
-                "name": "kim56849",
-                "email": "kims56849@ewhain.net"
-            },
-            "content": "저도 모릅니다",
-            "heartCount": 1,
-            "createdAt": null,
-            "modifiedAt": null,
-            "isHearted": false,
-            "isMine": false
-        },
         {
             "answerId": 2,
             "type": "TYPE_ANSWER",
             "account": {
-                "name": "안녕",
-                "email": "hello@gmail.com"
+                "name": "test",
+                "email": "test@gmail.com"
             },
-            "content": "저도!",
-            "heartCount": 1,
-            "createdAt": null,
-            "modifiedAt": null,
+            "content": "입력",
+            "heartCount": 0,
+            "createdAt": "2023-09-03T12:32:34",
+            "modifiedAt": "2023-09-03T12:32:34",
             "isHearted": false,
             "isMine": false
         }
