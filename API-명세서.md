@@ -121,7 +121,7 @@ response body(중첩 Json)
 
 <br>
 
-### ✅ `GET` &nbsp; /questions/main
+### ✍🏻 `GET` &nbsp; /questions/main
 ```
 메인 화면에 사용되는 Question 반환
 ```
