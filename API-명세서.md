@@ -187,6 +187,11 @@ response body
 ```json
 [
     {
+        "question": {
+            "id": 1,
+            "title": "OSI 7계층에 대해 설명해주세요.",
+            "category": "CATEGORY_NW"
+        },
         "answerId": 1,
         "type": "TYPE_ANSWER",
         "account": {
@@ -199,7 +204,12 @@ response body
         "modifiedAt": "2023-08-29T21:05:36.225424"
     },
     {
-        "answerId": 2,
+      "question": {
+            "id": 3,
+            "title": "프로세스에 대해 설명해주세요.",
+            "category": "CATEGORY_OS"
+       }, 
+       "answerId": 2,
         "type": "TYPE_ANSWER",
         "account": {
             "name": "시연",
