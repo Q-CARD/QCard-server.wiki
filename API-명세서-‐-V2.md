@@ -1,0 +1,413 @@
+```
+신규 api: 💎, 수정된 api: ✍🏻
+```
+
+
+# 🧑‍💻Account API
+### ✅ `POST` &nbsp; /accounts/signin
+```
+유저 로그인 api
+반환받은 accessToken은 로그인 이후 모든 api 요청 시 header에 Authorization으로 달아줘야함
+```
+request body
+
+|name|type|example|
+|------|---|---|
+|email|String|example@gmail.com|
+|password|String|ex!password|
+
+response body
+
+|name|type|example|
+|------|---|---|
+|accessToken|String|Bearer sodkSekdn!dlcxdn|
+|refreshToken|String|sl@#skdnSDCKckdnS|
+
+<br>
+
+### ✅ `POST` &nbsp; /accounts/signup
+```
+유저 회원가입 api
+```
+request body
+
+|name|type|example|
+|------|---|---|
+|name|String|happyCat|
+|email|String|example@gmail.com|
+|password|String|ex!password|
+
+response body
+
+|name|type|example|
+|------|---|---|
+|name|String|happyCat|
+|message|String|성공적으로 회원가입 되셨습니다.|
+
+<br>
+
+### 💎 `GET` &nbsp; /accounts/reissue
+```
+유저 회원가입 api
+```
+
+request header
+```
+  "Authorization": "refresh token"
+```
+
+response body
+
+|name|type|example|
+|------|---|---|
+|accessToken|String|Bearer sodkSekdn!dlcxdn|
+|refreshToken|String|sl@#skdnSDCKckdnS(기존 리프레시 토큰 그대로)|
+
+<br>
+
+### 💎 `GET` &nbsp; /accounts/logout
+```
+유저 회원가입 api
+```
+
+request header
+```
+  "Authorization": "refresh token"
+```
+
+response body
+
+|name|type|example|
+|------|---|---|
+|email|String|siyeon@gmail.com|
+|message|String|성공적으로 로그아웃했습니다.|
+
+<br>
+
+### ✅ `GET` &nbsp; /accounts/profile
+```
+현재 로그인한 유저의 프로필 정보 반환 (이메일도 표시)
+```
+response body
+
+|name|type|example|
+|------|---|---|
+|nickname|String|happyCat|
+|email|String|example@gmail.com|
+
+<br><br>
+
+# 🤔Question API
+```
+question entity에 새로운 애트리뷰트 추가됨
+isMine: boolean
+type: string(TYPE_DEFAULT, TYPE_CUSTOM - 네이밍 미확정)
+category: string(TYPE_ETC 추가)
+```
+
+### 💎 `POST` &nbsp; /questions
+```
+커스텀 질문 생성
+```
+
+request body
+|name|type|example|
+|------|---|---|
+|title|String|Spring DI에 대해 알려주세요|
+|category|String|네트워크|
+
+<br>
+
+
+### ✍🏻 `GET` &nbsp; /questions/categories/{category}
+```
+category에 해당하는 질문리스트 반환 <br>
+기본제공 질문들이 먼저 나열됨
+```
+response body
+```json
+[
+    {
+        "id": 46,
+        "title": "List와 Tuple의 차이에 대해 설명해주세요.",
+        "category": "CATEGORY_PYTHON",
+        "account": null,
+        "isMine": false,
+        "type": TYPE_DEFAULT
+    },
+    {
+        "id": 23,
+        "title": "python의 장점에 대해 말씀해주세요.",
+        "category": "CATEGORY_PYTHON",
+        "account": 12,
+        "isMine": false,
+        "type": TYPE_CUSTOM
+    }
+]
+```
+
+<br>
+
+### ✍🏻 `GET` &nbsp; /questions/{questionId}
+```
+특정 질문 상세정보 반환 <br>
+```
+
+**request header**
+```json
+{
+  Authorization:"Bearer Token";
+}
+```
+
+**response body**
+```json
+{
+    "question": {
+        "id": 46,
+        "title": "List와 Tuple의 차이에 대해 설명해주세요.",
+        "category": "CATEGORY_PYTHON",
+        "account": null,
+        "isMine": false,
+        "type": TYPE_DEFAULT
+    },
+    "gpt": {
+        "answerId": 119,
+        "type": "TYPE_GPT",
+        "account": null,
+        "content": "List와 Tuple은 둘 다 파이썬에서 사용되는 데이터 구조입니다. 그러나 두 가지의 주요한 차이점이 있습니다.\n\n1. 가변성 (Mutability):\n- List는 가변적(mutable)입니다. 즉, List의 요소를 추가, 삭제, 수정할 수 있습니다.\n- Tuple은 불변적(immutable)입니다. 즉, Tuple의 요소를 변경할 수 없습니다. 한 번 생성된 Tuple은 수정할 수 없습니다.\n\n2. 표기법 (Syntax):\n- List는 대괄호([])로 둘러싸여 있습니다. 예를 들어, [1, 2, 3]은 List입니다.\n- Tuple은 소괄호(())로 둘러싸여 있습니다. 예를 들어, (1, 2, 3)은 Tuple입니다.\n\n이러한 차이점으로 인해 List는 동적인 데이터를 저장하고 관리하는 데 사용되는 반면, Tuple은 불변성과 구조적인 데이터를 저장하는 데 사용됩니다. List는 요소를 추가, 삭제, 수정할 수 있기 때문에 데이터의 변경이 필요한 경우에 유용합니다. Tuple은 변경이 필요하지 않은 데이터를 저장하는 데 사용되며, 일반적으로 함수의 반환 값이나 여러 값을 그룹화하는 데 사용됩니다. 또한 Tuple은 List보다 메모리를 더 적게 사용하고, 요소에 접근하는 속도가 더 빠릅니다.",
+        "heartCount": null,
+        "createdAt": null,
+        "modifiedAt": null,
+        "isHearted": null,
+        "isMine": null
+    },
+    "answers": [
+        {
+            "answerId": 2,
+            "type": "TYPE_ANSWER",
+            "account": {
+                "name": "test",
+                "email": "test@gmail.com"
+            },
+            "content": "입력",
+            "heartCount": 0,
+            "createdAt": "2023-09-03T12:32:34",
+            "modifiedAt": "2023-09-03T12:32:34",
+            "isHearted": false,
+            "isMine": false
+        }
+    ]
+}
+```
+
+<br>
+
+### 💎 `GET` &nbsp; /questions/me
+```
+내가 생성한 커스텀 Question 반환
+```
+
+response body
+```json
+[
+    {
+        "id": 46,
+        "title": "List와 Tuple의 차이에 대해 설명해주세요.",
+        "category": "CATEGORY_PYTHON",
+        "account": 183,
+        "isMine": true,
+        "type": TYPE_CUSTOM
+    },
+    {
+        "id": 23,
+        "title": "프로젝트 큐카드에서 사용했던 스택들은 무엇인가요?",
+        "category": "CATEGORY_ETC",
+        "account": 183,
+        "isMine": true,
+        "type": TYPE_CUSTOM
+    }
+]
+```
+
+<br>
+
+### ✍🏻 `GET` &nbsp; /questions/main
+```
+메인 화면에 사용되는 Question 반환
+```
+
+response body
+```json
+{
+    "questionZip": {
+        "category": "CATEGORY_OS",
+        "questions": [
+            {
+                "questionId": 12,
+                "title": "프로세스와 스레드의 차이는 무엇인가요?",
+                "category": "CATEGORY_OS",
+                "account": null,
+                "isMine": false,
+                "type": TYPE_DEFAULT
+            },
+            {
+                "questionId": 13,
+                "title": "컨텍스트 스위칭에 대해 설명해보세요.",
+                "category": "CATEGORY_OS",
+                "account": null,
+                "isMine": false,
+                "type": TYPE_DEFAULT
+            },
+            {
+                "questionId": 14,
+                "title": "교착상태(Dead Lock)란 무엇인가요?",
+                "category": "CATEGORY_OS",
+                "account": null,
+                "isMine": false,
+                "type": TYPE_DEFAULT
+            },
+            {
+                "questionId": 15,
+                "title": "교착상태 발생조건과 해결법에 대해서 설명해주세요.",
+                "category": "CATEGORY_OS",
+                "account": null,
+                "isMine": false,
+                "type": TYPE_DEFAULT
+            },
+            {
+                "questionId": 16,
+                "title": "경쟁 상태(Race Condition)란 무엇인가요?",
+                "category": "CATEGORY_OS",
+                "account": null,
+                "isMine": false,
+                "type": TYPE_DEFAULT
+            }
+        ]
+    },
+    "questionDaily": {
+        "questionId": 7,
+        "title": "DNS가 무엇인가요?",
+        "category": "CATEGORY_NW",
+        "account": null,
+        "isMine": false,
+        "type": TYPE_DEFAULT
+    }
+}
+```
+
+<br><br>
+
+# 🧑‍💻Answer API
+### ✅ `POST` &nbsp; /answers
+
+|name|type|example|
+|------|---|---|
+|questionId|Long|12|
+|content|String|잘 모르겠습니다.|
+
+
+### ✅ `GET` &nbsp; /answers/me
+```
+내가 쓴 답변 리스트 반환
+```
+
+response body
+```json
+[
+    {
+        "question": {
+            "id": 1,
+            "title": "OSI 7계층에 대해 설명해주세요.",
+            "category": "CATEGORY_NW"
+        },
+        "answerId": 1,
+        "type": "TYPE_ANSWER",
+        "account": {
+            "name": "시연",
+            "email": "ashley_0726@naver.com"
+        },
+        "content": "모르겠습니다",
+        "heartCount": 1,
+        "createdAt": "2023-08-29T21:05:36.225424",
+        "modifiedAt": "2023-08-29T21:05:36.225424"
+    },
+    {
+      "question": {
+            "id": 3,
+            "title": "프로세스에 대해 설명해주세요.",
+            "category": "CATEGORY_OS"
+       }, 
+       "answerId": 2,
+        "type": "TYPE_ANSWER",
+        "account": {
+            "name": "시연",
+            "email": "ashley_0726@naver.com"
+        },
+        "content": "모르겠습니다 진짜루..",
+        "heartCount": 1,
+        "createdAt": "2023-08-29T21:05:46.282517",
+        "modifiedAt": "2023-08-29T21:05:46.282517"
+    }
+]
+```
+
+<br>
+
+### ✅ `PUT` &nbsp; /answers/{answerId}
+```
+특정 답변에 대한 수정 전송
+```
+request body
+
+|name|type|example|
+|------|---|---|
+|content|String|잘 모르겠습니다! :)|
+
+response body
+
+```json
+{
+  "answerId": 0,
+  "type": "TYPE_ANSWER",
+  "account": {
+    "name": "string",
+    "email": "string"
+  },
+  "content": "string",
+  "heartCount": 0,
+  "createdAt": "2023-08-30T15:42:28.828Z",
+  "modifiedAt": "2023-08-30T15:42:28.828Z"
+}
+```
+
+<br><br>
+
+# 💚Heart API
+### ✅ `POST` &nbsp; /hearts/{answerId}
+```
+좋아요 누르기
+답변이 isHearted == false인 경우 호출
+```
+
+response body
+
+|name|type|example|
+|------|---|---|
+|answerId|Long|2|
+
+<br>
+
+### ✅ `DELETE` &nbsp; /hearts/{answerId}
+```
+좋아요 취소하기
+답변이 isHearted == true인 경우 호출
+```
+
+response body
+
+|name|type|example|
+|------|---|---|
+|answerId|Long|2|
+
+<br>
