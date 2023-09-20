@@ -1,5 +1,5 @@
 ```
-신규 api: 💎, 수정된 api: ✍🏻
+기존 api: ✅, 신규 api: 💎, 수정중인 api: ⚒️, 수정된 api: ✍🏻
 ```
 
 
@@ -148,7 +148,7 @@ response body
 
 <br>
 
-### ✍🏻 `GET` &nbsp; /questions/{questionId}
+### ⚒️ `GET` &nbsp; /questions/{questionId}
 ```
 특정 질문 상세정보 반환
 ```
