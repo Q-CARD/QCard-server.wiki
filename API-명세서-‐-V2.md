@@ -148,9 +148,9 @@ response body
 
 <br>
 
-### ⚒️ `GET` &nbsp; /questions/{questionId}
+### ✍🏻 `GET` &nbsp; /questions/{questionId}?sort={heart or recent}
 ```
-특정 질문 상세정보 반환
+특정 질문 상세정보 정렬하여 반환
 ```
 
 **request header**
