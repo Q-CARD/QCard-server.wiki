@@ -121,7 +121,7 @@ request body
 
 ### ✍🏻 `GET` &nbsp; /questions/categories/{category}
 ```
-category에 해당하는 질문리스트 반환 <br>
+category에 해당하는 질문리스트 반환
 기본제공 질문들이 먼저 나열됨
 ```
 response body
@@ -150,7 +150,7 @@ response body
 
 ### ✍🏻 `GET` &nbsp; /questions/{questionId}
 ```
-특정 질문 상세정보 반환 <br>
+특정 질문 상세정보 반환
 ```
 
 **request header**
