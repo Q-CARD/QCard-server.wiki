@@ -48,7 +48,7 @@ response body
 
 ### 💎 `GET` &nbsp; /accounts/reissue
 ```
-유저 회원가입 api
+토큰 재발급 api
 ```
 
 request header
@@ -67,7 +67,7 @@ response body
 
 ### 💎 `GET` &nbsp; /accounts/logout
 ```
-유저 회원가입 api
+로그아웃 api
 ```
 
 request header
@@ -94,14 +94,15 @@ response body
 |------|---|---|
 |nickname|String|happyCat|
 |email|String|example@gmail.com|
+|profile|String|https://profile.jpg|
 
 <br><br>
 
-# 🤔Question API
+# 🤔 Question API
 ```
 question entity에 새로운 애트리뷰트 추가됨
 isMine: boolean
-type: string(TYPE_DEFAULT, TYPE_CUSTOM - 네이밍 미확정)
+type: string(TYPE_QCARD(QCARD에서 제공하는 질문), TYPE_CUSTOM(유저가 등록하는 질문))
 category: string(TYPE_ETC 추가)
 ```
 
@@ -119,27 +120,41 @@ request body
 <br>
 
 
-### ✍🏻 `GET` &nbsp; /questions/categories/{category}
+### ✍🏻 `GET` &nbsp; /questions?type={type}&category={category}&mine={true|false}&size={size}&page={page}
 ```
-category에 해당하는 질문리스트 반환
-기본제공 질문들이 먼저 나열됨
+question을 검색하여 관련 데이터를 반환하는 api
 ```
+
+request param
+|name|type|example|
+|------|---|---|
+|category|String|category enum(예시: CATEGORY_NW)|
+|type|String|type enum(예시: TYPE_QCARD 혹은 TYPE_CUSTOM)|
+|mine|boolean|사용자가 만든 질문인지 아닌지 표시|
+|size|number|한 페이지에 들어가는 question의 개수(예시: 10)|
+|page|number|size에 따른 page의 숫자(예시: 2)|
+
 response body
+|name|type|example|
+|------|---|---|
+|id|number|question의 고유 번호|
+|title|string|question의 제목|
+|category|string|question의 카테고리 enum|
+|isMine|Boolean|사용자가 등록한 질문인지 아닌지 여부|
+|type|string|질문의 제공자에 따른 타입(TYPE_QCARD | TYPE_CUSTOM)|
 ```json
 [
     {
         "id": 46,
         "title": "List와 Tuple의 차이에 대해 설명해주세요.",
         "category": "CATEGORY_PYTHON",
-        "account": null,
         "isMine": false,
-        "type": TYPE_DEFAULT
+        "type": TYPE_QCARD
     },
     {
         "id": 23,
         "title": "python의 장점에 대해 말씀해주세요.",
         "category": "CATEGORY_PYTHON",
-        "account": 12,
         "isMine": false,
         "type": TYPE_CUSTOM
     }
@@ -167,9 +182,8 @@ response body
         "id": 46,
         "title": "List와 Tuple의 차이에 대해 설명해주세요.",
         "category": "CATEGORY_PYTHON",
-        "account": null,
         "isMine": false,
-        "type": TYPE_DEFAULT
+        "type": TYPE_QCARD
     },
     "gpt": {
         "answerId": 119,
@@ -199,35 +213,6 @@ response body
         }
     ]
 }
-```
-
-<br>
-
-### 💎 `GET` &nbsp; /questions/me
-```
-내가 생성한 커스텀 Question 반환
-```
-
-response body
-```json
-[
-    {
-        "id": 46,
-        "title": "List와 Tuple의 차이에 대해 설명해주세요.",
-        "category": "CATEGORY_PYTHON",
-        "account": 183,
-        "isMine": true,
-        "type": TYPE_CUSTOM
-    },
-    {
-        "id": 23,
-        "title": "프로젝트 큐카드에서 사용했던 스택들은 무엇인가요?",
-        "category": "CATEGORY_ETC",
-        "account": 183,
-        "isMine": true,
-        "type": TYPE_CUSTOM
-    }
-]
 ```
 
 <br>
@@ -383,7 +368,7 @@ response body
 
 <br><br>
 
-# 💚Heart API
+# 💚 Heart API
 ### ✅ `POST` &nbsp; /hearts/{answerId}
 ```
 좋아요 누르기
