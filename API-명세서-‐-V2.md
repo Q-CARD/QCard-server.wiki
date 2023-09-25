@@ -23,6 +23,28 @@ response body
 |accessToken|String|Bearer sodkSekdn!dlcxdn|
 |refreshToken|String|sl@#skdnSDCKckdnS|
 
+**존재하지 않는 계정일 때**
+```
+{
+    "status": 0,
+    "error": null,
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": null,
+    "details": "abds@gmail.com: 존재하지 않는 계정입니다"
+}
+```
+
+**비밀번호가 올바르지 않다면**
+```
+{
+    "status": 0,
+    "error": null,
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": null,
+    "details": "비밀번호가 올바르지 않습니다."
+}
+```
+
 <br>
 
 ### ✅ `POST` &nbsp; /accounts/signup
@@ -43,6 +65,17 @@ response body
 |------|---|---|
 |name|String|happyCat|
 |message|String|성공적으로 회원가입 되셨습니다.|
+
+중복된 회원가입 일 때
+```json
+{
+    "status": 0,
+    "error": null,
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": null,
+    "details": "이미 계정이 존재합니다."
+}
+```
 
 <br>
 
