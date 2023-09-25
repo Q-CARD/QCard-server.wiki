@@ -143,7 +143,13 @@ response body
 |isMine|Boolean|사용자가 등록한 질문인지 아닌지 여부|
 |type|string|질문의 제공자에 따른 타입(TYPE_QCARD | TYPE_CUSTOM)|
 ```json
-[
+{
+  "pagination": {
+    "page":0,
+    "size":10,
+    "total:"2"
+  }
+  "questions":[
     {
         "id": 46,
         "title": "List와 Tuple의 차이에 대해 설명해주세요.",
@@ -158,7 +164,8 @@ response body
         "isMine": false,
         "type": TYPE_CUSTOM
     }
-]
+  ]
+}
 ```
 
 <br>
@@ -299,7 +306,13 @@ response body
 
 response body
 ```json
-[
+{
+  "pagination": {
+    "page":0,
+    "size":10,
+    "total:"2"
+  }
+  "answers": [
     {
         "question": {
             "id": 1,
@@ -334,7 +347,9 @@ response body
         "createdAt": "2023-08-29T21:05:46.282517",
         "modifiedAt": "2023-08-29T21:05:46.282517"
     }
-]
+  ]
+}
+  
 ```
 
 <br>
