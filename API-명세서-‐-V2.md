@@ -96,6 +96,18 @@ response body
 |email|String|example@gmail.com|
 |profile|String|https://profile.jpg|
 
+<br>
+## JWT 만료 시 에러
+```json
+{
+    "status": 500,
+    "error": "JWT expired at 2023-09-23T06:50:01Z. Current time: 2023-09-25T06:37:30Z, a difference of 172049438 milliseconds.  Allowed clock skew: 0 milliseconds.",
+    "code": "INTERNAL_SERVER_ERROR",
+    "message": "JWT expired at 2023-09-23T06:50:01Z. Current time: 2023-09-25T06:37:30Z, a difference of 172049438 milliseconds.  Allowed clock skew: 0 milliseconds.",
+    "details": "JWT EXPIRED"
+}
+```
+
 <br><br>
 
 # 🤔 Question API
