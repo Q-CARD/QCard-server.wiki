@@ -130,7 +130,31 @@ response body
 |profile|String|https://profile.jpg|
 
 <br>
+
+### ✅ `PUT` &nbsp; /accounts/profile
+```
+계정의 프로필을 수정합니다. 아래 세 request 필드가 모두 채워져 있어야 합니다.
+```
+request body
+
+|name|type|example|
+|------|---|---|
+|nickname|String|happyCat|
+|email|String|example@gmail.com|
+|profile|String|https://profile.jpg|
+
+response body
+
+|name|type|example|
+|------|---|---|
+|nickname|String|happyCat|
+|email|String|example@gmail.com|
+|profile|String|https://profile.jpg|
+
+<br>
+
 ## JWT 만료 시 에러
+
 ```json
 {
     "status": 500,
@@ -185,7 +209,7 @@ response body
 |id|number|question의 고유 번호|
 |title|string|question의 제목|
 |category|string|question의 카테고리 enum|
-|isMine|Boolean|사용자가 등록한 질문인지 아닌지 여부|
+|mine|Boolean|사용자가 등록한 질문인지 아닌지 여부|
 |type|string|질문의 제공자에 따른 타입(TYPE_QCARD | TYPE_CUSTOM)|
 ```json
 {
