@@ -206,34 +206,71 @@ request param
 response body
 |name|type|example|
 |------|---|---|
+|contents|list|----|
 |id|number|question의 고유 번호|
 |title|string|question의 제목|
 |category|string|question의 카테고리 enum|
 |mine|Boolean|사용자가 등록한 질문인지 아닌지 여부|
 |type|string|질문의 제공자에 따른 타입(TYPE_QCARD | TYPE_CUSTOM)|
+|pageable|object|----|
+|totalPages|number|총 페이지 개수|
+|totalElements|number|총 데이터 개수|
+|last|boolean|마지막 페이지인지 아닌지 여부
+|size|number|현재 페이스의 개수|
+|first|boolean|첫번째 페이지인지 아닌지 여부|
+|empty|boolean|비어있는지 아닌지 여부
+
 ```json
 {
-  "pagination": {
-    "page":0,
-    "size":10,
-    "total:"2"
-  }
-  "questions":[
-    {
-        "id": 46,
-        "title": "List와 Tuple의 차이에 대해 설명해주세요.",
-        "category": "CATEGORY_PYTHON",
-        "isMine": false,
-        "type": TYPE_QCARD
+    "content": [
+        {
+            "questionId": 119,
+            "title": "커스텀 질문",
+            "category": "CATEGORY_NW",
+            "type": "TYPE_CUSTOM",
+            "account": {
+                "name": "시연",
+                "email": "ashley@gmail.com"
+            },
+            "isMine": true
+        },
+        {
+            "questionId": 120,
+            "title": "내꺼아닌 커스텀",
+            "category": "CATEGORY_OS",
+            "type": "TYPE_CUSTOM",
+            "account": {
+                "name": "시연",
+                "email": "ashleytest@gmail.com"
+            },
+            "isMine": false
+        }
+    ],
+    "pageable": {
+        "sort": {
+            "unsorted": true,
+            "empty": true,
+            "sorted": false
+        },
+        "offset": 0,
+        "pageNumber": 0,
+        "pageSize": 2,
+        "paged": true,
+        "unpaged": false
     },
-    {
-        "id": 23,
-        "title": "python의 장점에 대해 말씀해주세요.",
-        "category": "CATEGORY_PYTHON",
-        "isMine": false,
-        "type": TYPE_CUSTOM
-    }
-  ]
+    "totalPages": 3,
+    "totalElements": 5,
+    "last": false,
+    "numberOfElements": 2,
+    "size": 2,
+    "number": 0,
+    "sort": {
+        "unsorted": true,
+        "empty": true,
+        "sorted": false
+    },
+    "first": true,
+    "empty": false
 }
 ```
 
