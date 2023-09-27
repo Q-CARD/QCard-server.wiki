@@ -276,7 +276,7 @@ response body
 
 <br>
 
-### ✍🏻 `GET` &nbsp; /questions/{questionId}?sort={heart or recent}
+### ✍🏻 `GET` &nbsp; /questions/{questionId}?sort={SORT_HEART, SORT_RECENT}
 ```
 특정 질문 상세정보 정렬하여 반환
 ```
