@@ -410,15 +410,15 @@ response body
 내가 쓴 답변 리스트 반환
 ```
 
+Request Param
+name|type|example|
+|------|---|---|
+|category|enum|`CATEGORY_NW`, `CATEGORY_OS`|
+
 response body
 ```json
 {
-  "pagination": {
-    "page":0,
-    "size":10,
-    "total:"2"
-  }
-  "answers": [
+  [
     {
         "question": {
             "id": 1,
