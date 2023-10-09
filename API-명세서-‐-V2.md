@@ -496,6 +496,15 @@ response body
 답변이 isHearted == false인 경우 호출
 ```
 
+**request header**
+```json
+{
+  Authorization:"Bearer Token";
+}
+```
+
+<br>
+
 response body
 
 |name|type|example|
@@ -505,9 +514,19 @@ response body
 <br>
 
 ### ✅ `DELETE` &nbsp; /hearts/{answerId}
+**request header**
+
 ```
 좋아요 취소하기
 답변이 isHearted == true인 경우 호출
+```
+
+<br>
+
+```json
+{
+  Authorization:"Bearer Token";
+}
 ```
 
 response body
