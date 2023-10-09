@@ -15,7 +15,7 @@ function App() {
     console.log(imgMeta);
     const a = axios
       .post(
-        "https://e7wzdis2t1.execute-api.ap-northeast-2.amazonaws.com/prod/presigned",
+        "카카오톡으로 전달된 url",
         {
           fileName: "qwefdsac/" + imgMeta.name,
         }
