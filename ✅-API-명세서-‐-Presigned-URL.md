@@ -17,7 +17,7 @@ function App() {
       .post(
         "카카오톡으로 전달된 url",
         {
-          fileName: "qwefdsac/" + imgMeta.name,
+          fileName: "폴더 이름/" + imgMeta.name,
         }
       )
       .then(async (res) => {
