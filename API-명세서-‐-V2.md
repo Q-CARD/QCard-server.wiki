@@ -139,7 +139,7 @@ request body
 
 |name|type|example|
 |------|---|---|
-|nickname|String|happyCat|
+|name|String|happyCat|
 |email|String|example@gmail.com|
 |profile|String|https://profile.jpg|
 
@@ -147,7 +147,7 @@ response body
 
 |name|type|example|
 |------|---|---|
-|nickname|String|happyCat|
+|name|String|happyCat|
 |email|String|example@gmail.com|
 |profile|String|https://profile.jpg|
 
