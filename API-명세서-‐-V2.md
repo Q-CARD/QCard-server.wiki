@@ -184,7 +184,7 @@ request body
 |name|type|example|
 |------|---|---|
 |title|String|Spring DI에 대해 알려주세요|
-|category|String|네트워크|
+|category|String|CATEGORY_NW|
 
 <br>
 
