@@ -78,6 +78,7 @@ response body
 ```
 
 <br>
+
 ### 💎 `DELETE` &nbsp; /accounts/
 
 ```
