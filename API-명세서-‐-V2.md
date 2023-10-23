@@ -78,6 +78,29 @@ response body
 ```
 
 <br>
+### ✅ `DELETE` &nbsp; /accounts/
+```
+유저 회원탈퇴 api
+```
+
+response body
+```json
+{
+    "account": {
+                "id": 40,
+        "name": "애슐리",
+        "email": "ashley@gmail.com",
+        "password": "$2a$10$0fSsKYPgTPwgrO3AwKPGfeY4V50UajBGD7xL4dSsZZF2t./P95ovC",
+        "profile": "https://images.unsplash.com/photo-1575936123452-b67c3203c357?auto=format&fit=crop&q=80&w=1000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1hZ2V8ZW58MHx8MHx8fDA%3D",
+        "isDeleted": true
+
+    },
+    "message": "성공적으로 회원탈퇴를 완료했습니다."
+}
+```
+
+
+<br>
 
 ### 💎 `GET` &nbsp; /accounts/reissue
 ```
