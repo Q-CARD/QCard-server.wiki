@@ -80,7 +80,6 @@ response body
 <br>
 
 ### 💎 `DELETE` &nbsp; /accounts/
-
 ```
 유저 회원탈퇴 api
 ```
