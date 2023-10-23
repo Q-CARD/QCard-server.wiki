@@ -78,12 +78,14 @@ response body
 ```
 
 <br>
-### ✅ `DELETE` &nbsp; /accounts/
+### 💎 `DELETE` &nbsp; /accounts/
+
 ```
 유저 회원탈퇴 api
 ```
 
 response body
+
 ```json
 {
     "account": {
