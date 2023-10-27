@@ -178,15 +178,14 @@ response body
 
 <br>
 
-## JWT 만료 시 에러
+## JWT 만료 시 에러 - HTTP STATUS 401
 
 ```json
 {
-    "status": 500,
-    "error": "JWT expired at 2023-09-23T06:50:01Z. Current time: 2023-09-25T06:37:30Z, a difference of 172049438 milliseconds.  Allowed clock skew: 0 milliseconds.",
-    "code": "INTERNAL_SERVER_ERROR",
-    "message": "JWT expired at 2023-09-23T06:50:01Z. Current time: 2023-09-25T06:37:30Z, a difference of 172049438 milliseconds.  Allowed clock skew: 0 milliseconds.",
-    "details": "JWT EXPIRED"
+    "path": "/questions/108",
+    "error": "JWT ERROR",
+    "message": "JWT expired at 2023-10-23T06:58:26Z. Current time: 2023-10-27T05:53:48Z, a difference of 341722651 milliseconds.  Allowed clock skew: 0 milliseconds.",
+    "status": 401
 }
 ```
 
